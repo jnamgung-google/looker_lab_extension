@@ -1,0 +1,34 @@
+{
+  "name": "looker-lab-companion",
+  "version": "1.0.0",
+  "description": "Interactive Looker Extension for step-by-step Explorer and LookML Developer training bound to each customer's live Looker data.",
+  "private": true,
+  "scripts": {
+    "dev": "webpack serve --mode development --port 8080",
+    "dev:looker": "webpack serve --mode development --port 8080 --server-type https",
+    "build": "webpack --mode production",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@looker/embed-sdk": "^2.0.10",
+    "@looker/extension-sdk": "^24.12.0",
+    "@looker/extension-sdk-react": "^24.12.0",
+    "@looker/sdk": "^24.12.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^5.3.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.6.3",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0"
+  }
+}
