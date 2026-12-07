@@ -978,7 +978,7 @@ export function getLabTracks(locale: Locale): LabTrack[] {
         ko: 'LOOKML 개발자 트랙',
         th: 'สายนักพัฒนา LOOKML',
       }),
-      durationLabel: L({ en: '85 mins', ko: '85분', th: '85 นาที' }),
+      durationLabel: L({ en: '100 mins', ko: '100분', th: '100 นาที' }),
       audienceLabel: L({
         en: 'Analytics Engineers, BI Developers & Data Engineers',
         ko: '애널리틱스 엔지니어, BI 개발자 및 데이터 엔지니어',
@@ -990,9 +990,9 @@ export function getLabTracks(locale: Locale): LabTrack[] {
         th: 'นักพัฒนา LookML: ตั้งแต่เชื่อมต่อ DB จนถึงการ Deploy สู่ Production',
       }),
       subtitle: L({
-        en: 'End-to-End Self-Paced Track · DB Connection & Project Bootstrapping, Dev Mode & Git, Views & PKs, Governed Measures, Joins & Zero-Error CI/CD',
-        ko: '처음부터 끝까지 셀프 실습 · DB 연결 및 프로젝트 생성, Dev Mode & Git, View & PK, 거버넌스 지표, 안전한 Join, 0에러 배포',
-        th: 'แทร็กปฏิบัติจริงครบวงจร · เชื่อมต่อ DB และสร้างโปรเจกต์, Dev Mode & Git, View & PK, ตัวชี้วัดมาตรฐาน, Join และ Validation',
+        en: 'End-to-End Self-Paced Track · DB Setup, Dev Mode & Git, Views & PKs, Governed Measures, Joins & RLS, BQ Cost/Speed Optimization & CI/CD',
+        ko: '처음부터 끝까지 셀프 실습 · DB 연결, Dev Mode & Git, View & PK, 거버넌스 지표, Join & RLS, BigQuery 비용·성능 최적화 & 배포',
+        th: 'แทร็กปฏิบัติจริงครบวงจร · เชื่อมต่อ DB, Dev Mode & Git, View & PK, ตัวชี้วัด, Join & RLS, ปรับแต่งต้นทุน/ความเร็ว BQ และ Deploy',
       }),
       description: L({
         en: 'Build a production-grade LookML semantic layer on your own Looker instance—even starting from a brand-new empty instance with zero existing projects.',
@@ -1017,7 +1017,7 @@ export function getLabTracks(locale: Locale): LabTrack[] {
             th: 'เชื่อมต่อฐานข้อมูลและสร้างโปรเจกต์ LookML แรกอัตโนมัติ',
           }),
           durationMins: 10,
-          points: 15,
+          points: 10,
           summary: L({
             en: 'Starting from a fresh Looker instance? Connect your BigQuery or cloud SQL warehouse, create a new LookML project, and auto-generate starter View and Model files from your tables. Already have a project? Verify in one click and move straight to Part 1!',
             ko: '신규 Looker 인스턴스에서 시작하시나요? BigQuery 등 클라우드 DB를 연결하고 새 LookML 프로젝트를 만들어 테이블에서 View/Model 파일을 자동 생성합니다. 이미 프로젝트가 있다면 자동 검증으로 바로 15점을 받고 Part 1로 넘어가세요!',
@@ -1385,7 +1385,7 @@ export function getLabTracks(locale: Locale): LabTrack[] {
             th: 'ตรวจสอบ Primary Key และสร้าง Dimension ที่มีคำอธิบายมาตรฐาน',
           }),
           durationMins: 15,
-          points: 20,
+          points: 15,
           summary: L({
             en: 'Verify your personal Git branch, confirm `primary_key: yes` on your base view, and author a cleanly documented custom dimension or refinement using your own project’s fields.',
             ko: '개인 Git 브랜치에서 작업 중인지 확인하고, 기본 View의 `primary_key: yes`를 점검한 뒤 실제 프로젝트 필드로 문서화된 커스텀 Dimension(또는 Refinement)을 추가합니다.',
@@ -1666,8 +1666,8 @@ view: +${assets.baseView} {
             ko: 'Explore Join 카디널리티 설계 및 Fan-Trap 방지(Symmetric Aggregates)',
             th: 'ออกแบบ Join ใน Explore พร้อม Symmetric Aggregates ป้องกัน Fan-Trap',
           }),
-          durationMins: 18,
-          points: 20,
+          durationMins: 15,
+          points: 15,
           summary: L({
             en: 'Configure Explore joins in your model file with explicit `type` and `relationship` parameters, and verify how Looker protects measures against fan-out inflation.',
             ko: 'Model 파일의 Explore Join에 `type`과 `relationship`을 명시적으로 선언하고, Looker가 팬아웃(Fan-out) 중복 집계를 어떻게 방지하는지 SQL 탭에서 직접 확인합니다.',
@@ -1805,13 +1805,297 @@ persist_with: ${assets.modelName}_default_datagroup
           },
         },
         {
-          id: 'dev-5',
+          id: 'dev-opt',
           trackId: 'developer',
           shortLabel: 'PART 5',
           sidebarTitle: L({
-            en: 'Part 5: LookML Validation, Content Validator & Deployment',
-            ko: 'Part 5: LookML 0에러 검증, Content Validator & 배포',
-            th: 'Part 5: LookML Validation, Content Validator และการ Deploy',
+            en: 'Part 5: BigQuery Cost & Query Performance Optimization',
+            ko: 'Part 5: BigQuery 비용 절감 & 쿼리 응답 속도 최적화',
+            th: 'Part 5: การลดต้นทุน BigQuery และเพิ่มความเร็วคิวรี',
+          }),
+          title: L({
+            en: 'BigQuery Cost & Query Response-Time Optimization',
+            ko: 'BigQuery 스캔 비용 최적화 및 대시보드 응답 속도 개선',
+            th: 'ลดต้นทุนการสแกน BigQuery และเพิ่มความเร็วการตอบสนองแดชบอร์ด',
+          }),
+          durationMins: 18,
+          points: 15,
+          summary: L({
+            en: 'Cut BigQuery bytes scanned by 50–95% and accelerate slow dashboards to sub-second response times using Partition Pruning (`always_filter`), ETL-Synced Caching (`datagroup`), Aggregate Awareness (`aggregate_table`), and System Activity performance auditing.',
+            ko: '파티션 프루닝(`always_filter`), ETL 연동 캐싱(`datagroup`), Aggregate Awareness(`aggregate_table`), 그리고 System Activity 성능 진단을 활용해 BigQuery 스캔 비용을 50~95% 절감하고 대시보드 응답 속도를 수 초 이내로 단축합니다.',
+            th: 'ลดปริมาณข้อมูลที่ BigQuery สแกนลง 50–95% และเร่งความเร็วแดชบอร์ดด้วย Partition Pruning (`always_filter`), การแคชที่ซิงค์กับ ETL (`datagroup`), Aggregate Awareness (`aggregate_table`) และการตรวจสอบผ่าน System Activity',
+          }),
+          goalHeading: L({
+            en: 'Optimization Goal: Scan Fewer Bytes & Serve High-Traffic KPIs Instantly',
+            ko: '최적화 목표: 불필요한 풀스캔 차단 & 반복 조회 KPI 초고속 응답',
+            th: 'เป้าหมายการปรับแต่ง: ลดการสแกนข้อมูลที่ไม่จำเป็นและตอบสนอง KPI หลักได้ทันที',
+          }),
+          goalBody: L({
+            en: 'In BigQuery, every unpartitioned full-table scan costs both money and seconds. Looker gives you four high-leverage LookML levers—Partition Pruning, Smart Datagroup Caching, Aggregate Awareness, and Clustered PDTs—so dashboards stay fast without rewriting SQL.',
+            ko: 'BigQuery에서는 파티션 필터가 없는 풀스캔 한 번이 비용과 지연 시간을 동시에 유발합니다. Looker의 4가지 핵심 최적화 기법(파티션 프루닝, Datagroup 캐싱, Aggregate Awareness, 클러스터링 PDT)을 적용하면 SQL을 다시 쓰지 않고도 비용과 속도를 모두 잡을 수 있습니다.',
+            th: 'ใน BigQuery การสแกนทั้งตารางโดยไม่กรอง Partition ทำให้เสียทั้งค่าใช้จ่ายและเวลา Looker มี 4 กลไกหลักใน LookML ได้แก่ Partition Pruning, Datagroup Caching, Aggregate Awareness และ Clustered PDT ที่ช่วยลดต้นทุนและเพิ่มความเร็วโดยไม่ต้องแก้โค้ดแดชบอร์ด',
+          }),
+          conceptVisual: {
+            title: L({
+              en: 'Looker + BigQuery Optimization Stack: Cost & Latency Levers',
+              ko: 'Looker + BigQuery 최적화 스택: 비용 절감 & 응답 속도 4단계',
+              th: 'ลำดับชั้นการปรับแต่ง Looker + BigQuery: ลดต้นทุนและเร่งความเร็ว',
+            }),
+            stages: [
+              {
+                stepNumber: '1',
+                eyebrow: L({ en: 'SCAN GUARDRAIL', ko: '풀스캔 차단', th: 'ป้องกันการสแกนเกินจำเป็น' }),
+                title: 'Partition Pruning',
+                bullets: [
+                  L({ en: 'Enforce date filter via always_filter / sql_always_where', ko: 'always_filter로 날짜 파티션 필터 기본 강제', th: 'บังคับฟิลเตอร์วันที่ด้วย always_filter' }),
+                  L({ en: 'Prevents accidental full-table BigQuery scans', ko: '실수로 전체 테이블을 스캔하는 비용 폭탄 방지', th: 'ป้องกันการสแกนตารางขนาดใหญ่โดยไม่ตั้งใจ' }),
+                ],
+                accent: 'slate',
+              },
+              {
+                stepNumber: '2',
+                eyebrow: L({ en: 'ZERO-COST HITS', ko: '캐시 적중', th: 'ใช้แคชไม่เสียค่าสแกน' }),
+                title: 'Datagroup Caching',
+                bullets: [
+                  L({ en: 'sql_trigger checks warehouse freshness automatically', ko: 'sql_trigger로 ETL 적재 시점에 맞춰 캐시 갱신', th: 'ใช้ sql_trigger รีเฟรชแคชตามรอบ ETL' }),
+                  L({ en: 'Repeat dashboard views cost \$0 in BigQuery', ko: '동일 쿼리 재조회 시 BigQuery 비용 0원 · 즉시 응답', th: 'การเปิดดูซ้ำไม่เสียค่าคิวรี BigQuery และโหลดทันที' }),
+                ],
+                accent: 'blue',
+              },
+              {
+                stepNumber: '3',
+                eyebrow: L({ en: 'SUB-SECOND ROLLUPS', ko: '사전 집계 라우팅', th: 'ตารางสรุปอัตโนมัติ' }),
+                title: 'Aggregate Awareness',
+                bullets: [
+                  L({ en: 'Materialize tiny daily/monthly rollup tables in BQ', ko: '일/월 단위 초소형 집계 테이블을 BQ에 자동 생성', th: 'สร้างตารางสรุปรายวัน/เดือนขนาดเล็กใน BQ' }),
+                  L({ en: 'Looker auto-routes queries from billions -> thousands of rows', ko: '수억 행 대신 수천 행 요약 테이블로 자동 라우팅', th: 'Looker เปลี่ยนเส้นทางคิวรีไปตารางสรุปอัตโนมัติ' }),
+                ],
+                accent: 'indigo',
+              },
+              {
+                stepNumber: '4',
+                eyebrow: L({ en: 'OBSERVABILITY', ko: '성능 모니터링', th: 'ติดตามประสิทธิภาพ' }),
+                title: 'System Activity',
+                bullets: [
+                  L({ en: 'Audit slow tiles, cache hit rates & heavy schedules', ko: '느린 타일, 캐시 적중률, 무거운 스케줄 진단', th: 'ตรวจสอบกราฟที่ช้า อัตรา Cache Hit และ Schedule' }),
+                  L({ en: 'Use BQ cluster_keys & partition_keys on PDTs', ko: 'PDT에 BigQuery partition_keys & cluster_keys 적용', th: 'ใส่ partition_keys และ cluster_keys บน PDT' }),
+                ],
+                accent: 'emerald',
+              },
+            ],
+            footnote: L({
+              en: 'Rule of thumb: Start with Partition Pruning + Datagroup Caching (minutes to add, biggest immediate BQ cost drop), then add Aggregate Awareness for your top 2–3 executive dashboards.',
+              ko: '실무 팁: 먼저 Partition Pruning + Datagroup 캐싱으로 즉각적인 비용 절감을 확보한 뒤, 트래픽이 가장 높은 핵심 임원 대시보드 2~3개에 Aggregate Awareness를 추가하는 것이 가장 효율적입니다.',
+              th: 'คำแนะนำ: เริ่มจาก Partition Pruning + Datagroup Caching เพื่อลดต้นทุนทันที แล้วค่อยเพิ่ม Aggregate Awareness ให้แดชบอร์ดที่มีคนเปิดดูบ่อยที่สุด 2–3 หน้า',
+            }),
+          },
+          quickReference: {
+            title: L({
+              en: 'Optimization Cheat Sheet: Cost vs. Response Time',
+              ko: '최적화 치트시트: BigQuery 비용 vs 응답 속도',
+              th: 'ตารางสรุปเทคนิคปรับแต่ง: ต้นทุน BigQuery vs ความเร็ว',
+            }),
+            headers: [
+              L({ en: 'LookML Technique', ko: 'LookML 기법', th: 'เทคนิค LookML' }),
+              L({ en: 'Primary Impact', ko: '핵심 효과', th: 'ผลลัพธ์หลัก' }),
+              L({ en: 'When to Apply', ko: '적용 시점', th: 'ควรใช้เมื่อไหร่' }),
+            ],
+            rows: [
+              {
+                objectName: 'always_filter',
+                whatItIs: L({
+                  en: 'Forces a default date filter (e.g., last 90 days) on an Explore to enable BigQuery partition pruning.',
+                  ko: 'Explore에 기본 날짜 필터(예: 최근 90일)를 강제해 BigQuery 파티션 프루닝을 보장합니다.',
+                  th: 'บังคับฟิลเตอร์วันที่เริ่มต้นบน Explore เพื่อให้ BigQuery ทำ Partition Pruning เสมอ',
+                }),
+                whenToUseIt: L({
+                  en: 'Any large date-partitioned fact table (>10M rows) where unbounded scans are expensive.',
+                  ko: '천만 행 이상의 대형 날짜 파티션 테이블에서 풀스캔을 막아야 할 때.',
+                  th: 'ตาราง Fact ขนาดใหญ่ที่แบ่ง Partition ตามวันที่เพื่อลดค่าสแกน',
+                }),
+              },
+              {
+                objectName: 'datagroup + persist_with',
+                whatItIs: L({
+                  en: 'Aligns Looker query cache invalidation with your actual ETL load via `sql_trigger` instead of arbitrary timers.',
+                  ko: '`sql_trigger`로 실제 ETL 적재 완료 시점에 맞춰 캐시를 갱신해 캐시 적중률을 극대화합니다.',
+                  th: 'ซิงค์การล้างแคชกับรอบ ETL จริงด้วย `sql_trigger` เพื่อเพิ่มอัตรา Cache Hit',
+                }),
+                whenToUseIt: L({
+                  en: 'Every production model — eliminates redundant BigQuery queries between ETL runs.',
+                  ko: '모든 프로덕션 모델 — ETL 사이에 반복 발생하는 중복 BigQuery 비용을 0으로 줄입니다.',
+                  th: 'ทุก Model บน Production เพื่อลดคิวรีซ้ำซ้อนระหว่างรอบ ETL',
+                }),
+              },
+              {
+                objectName: 'aggregate_table',
+                whatItIs: L({
+                  en: 'Pre-aggregates high-traffic dimension/measure combos in BigQuery; Looker transparently rewrites queries to hit it.',
+                  ko: '자주 조회되는 Dimension/Measure 조합을 미리 집계해 두고 Looker가 자동으로 경량 테이블을 조회합니다.',
+                  th: 'สร้างตารางสรุปล่วงหน้าใน BigQuery และ Looker จะสลับไปใช้ตารางนี้อัตโนมัติ',
+                }),
+                whenToUseIt: L({
+                  en: 'Slow executive dashboards (>5s load) querying granular event/order tables.',
+                  ko: '로딩이 5초 이상 걸리는 핵심 대시보드나 억 단위 이벤트/주문 테이블 집계 시.',
+                  th: 'แดชบอร์ดผู้บริหารที่โหลดช้า (>5 วินาที) จากตารางข้อมูลดิบขนาดใหญ่',
+                }),
+              },
+              {
+                objectName: 'PDT partition_keys & cluster_keys',
+                whatItIs: L({
+                  en: 'Writes Persistent Derived Tables as native BigQuery partitioned & clustered tables.',
+                  ko: 'PDT를 BigQuery 네이티브 파티션·클러스터 테이블로 물리화하여 조인/필터 속도를 높입니다.',
+                  th: 'สร้าง PDT เป็นตาราง BigQuery ที่มี Partition และ Cluster เพื่อเร่งความเร็ว',
+                }),
+                whenToUseIt: L({
+                  en: 'Multi-table derived tables or NDT rollups queried across regions/categories.',
+                  ko: '복잡한 다중 조인 파생 테이블이나 카테고리/지역별 필터가 잦은 NDT 구축 시.',
+                  th: 'Derived Table ที่มีการ Join ซับซ้อนหรือกรองตามหมวดหมู่/ภูมิภาคบ่อยๆ',
+                }),
+              },
+            ],
+          },
+          resources: [
+            {
+              kind: 'doc',
+              title: L({
+                en: 'Aggregate Awareness in Looker (Cut BQ Scans & Latency)',
+                ko: 'Looker Aggregate Awareness 공식 가이드',
+                th: 'คู่มือ Aggregate Awareness ใน Looker',
+              }),
+              url: 'https://cloud.google.com/looker/docs/aggregate_awareness',
+              source: 'Google Cloud Docs',
+            },
+            {
+              kind: 'doc',
+              title: L({
+                en: 'Caching Queries & Configuring Datagroups',
+                ko: '쿼리 캐싱 및 Datagroup 구성 가이드',
+                th: 'การแคชคิวรีและการตั้งค่า Datagroup',
+              }),
+              url: 'https://cloud.google.com/looker/docs/caching',
+              source: 'Google Cloud Docs',
+            },
+            {
+              kind: 'doc',
+              title: L({
+                en: 'Best Practices: Optimizing Looker Performance',
+                ko: 'Looker 성능 최적화 베스트 프랙티스',
+                th: 'แนวทางปฏิบัติที่ดีในการเพิ่มประสิทธิภาพ Looker',
+              }),
+              url: 'https://cloud.google.com/looker/docs/best-practices/how-to-optimize-looker-performance',
+              source: 'Google Cloud Docs',
+            },
+          ],
+          verificationRule: 'manual_only',
+          verificationHint: L({
+            en: 'Inspect System Activity Query History in Split-Screen and review the LookML optimization patterns, then click "Mark Step Complete".',
+            ko: 'Split-Screen에서 System Activity 쿼리 이력을 확인하고 LookML 최적화 패턴을 점검한 뒤 완료 표시를 누르세요.',
+            th: 'ตรวจสอบประวัติคิวรีใน System Activity แบบแบ่งหน้าจอและทบทวนโค้ด LookML จากนั้นคลิก "ทำเครื่องหมายว่าเสร็จสิ้น"',
+          }),
+          buildActions: (assets) => [
+            {
+              label: L({
+                en: 'Audit Slow Queries (System Activity)',
+                ko: '느린 쿼리 진단 (System Activity)',
+                th: 'ตรวจสอบคิวรีที่ช้า (System Activity)',
+              }),
+              path: '/explore/system__activity/history',
+              variant: 'primary',
+            },
+            {
+              label: assets.projectId
+                ? L({ en: `Open IDE: ${assets.projectName}`, ko: `IDE 열기: ${assets.projectName}`, th: `เปิด IDE: ${assets.projectName}` })
+                : L({ en: 'Open LookML Projects', ko: 'LookML 프로젝트 열기', th: 'เปิดโปรเจกต์ LookML' }),
+              path: assets.projectId ? `/projects/${assets.projectId}/files` : '/projects',
+              variant: 'secondary',
+            },
+          ],
+          buildWalkthrough: (assets) => {
+            const baseDim = assets.baseViewDimField || 'status';
+            const baseCount = assets.baseViewCountMeasure || 'count';
+            const timeDimRaw = assets.sampleDimensions[0] || `${assets.baseView}.created_month`;
+            return [
+              {
+                title: L({
+                  en: 'Enforce BigQuery Partition Pruning & ETL-Synced Caching',
+                  ko: 'BigQuery 파티션 프루닝(`always_filter`) & ETL 연동 `datagroup` 적용',
+                  th: 'บังคับ Partition Pruning (`always_filter`) และแคชแบบซิงค์ ETL (`datagroup`)',
+                }),
+                body: L({
+                  en: `In "${assets.modelName}.model.lkml", tie your \`datagroup\` to an actual warehouse freshness check (\`sql_trigger\`) and add \`always_filter\` on \`explore: ${assets.exploreName}\` so users default to a bounded date window instead of scanning the entire table.`,
+                  ko: `"${assets.modelName}.model.lkml"에서 \`datagroup\`에 실제 테이블 최신 적재 시각을 확인하는 \`sql_trigger\`를 연결하고, \`explore: ${assets.exploreName}\`에 \`always_filter\`를 추가해 기본 조회 범위를 제한하세요.`,
+                  th: `ใน "${assets.modelName}.model.lkml" ให้ผูก \`datagroup\` กับ \`sql_trigger\` เพื่อตรวจความสดใหม่ของตาราง และใส่ \`always_filter\` ใน \`explore: ${assets.exploreName}\` เพื่อป้องกันการสแกนทั้งตาราง`,
+                }),
+                codeSnippet: {
+                  language: 'lkml',
+                  filename: `${assets.modelName}.model.lkml`,
+                  code: `datagroup: ${assets.modelName}_etl_freshness {
+  sql_trigger: SELECT MAX(DATE(created_at)) FROM \`your_project.your_dataset.${assets.baseView}\` ;;
+  max_cache_age: "24 hours"
+}
+
+persist_with: ${assets.modelName}_etl_freshness
+
+explore: ${assets.exploreName} {
+  always_filter: {
+    filters: [${timeDimRaw}: "90 days"]
+  }
+}`,
+                },
+              },
+              {
+                title: L({
+                  en: 'Accelerate Executive Dashboards with Aggregate Awareness',
+                  ko: 'Aggregate Awareness(`aggregate_table`)로 핵심 대시보드 초고속화',
+                  th: 'เร่งความเร็วแดชบอร์ดหลักด้วย Aggregate Awareness (`aggregate_table`)',
+                }),
+                body: L({
+                  en: `Add an \`aggregate_table\` inside \`explore: ${assets.exploreName}\` (Tip: open any Dashboard -> Gear menu -> "Get LookML" -> "Aggregate Table" and Looker auto-generates this exact block for you!). Combine with BigQuery \`cluster_keys\` for ultra-fast filtered queries.`,
+                  ko: `\`explore: ${assets.exploreName}\` 안에 \`aggregate_table\`을 추가하세요. (꿀팁: 대시보드 우측 상단 메뉴(⋮) → "Get LookML" → "Aggregate Table"을 누르면 Looker가 해당 대시보드에 딱 맞는 코드를 자동 생성해 줍니다!)`,
+                  th: `เพิ่ม \`aggregate_table\` ใน \`explore: ${assets.exploreName}\` (เคล็ดลับ: เปิดแดชบอร์ด → เมนูจุดสามจุด → "Get LookML" → "Aggregate Table" เพื่อให้ Looker สร้างโค้ดให้โดยอัตโนมัติ!)`,
+                }),
+                codeSnippet: {
+                  language: 'lkml',
+                  filename: `${assets.modelName}.model.lkml`,
+                  code: `explore: +${assets.exploreName} {
+  aggregate_table: rollup_monthly_summary {
+    query: {
+      dimensions: [${timeDimRaw}, ${assets.baseView}.${baseDim}]
+      measures: [${assets.baseView}.${baseCount}]
+      timeframe: "12 months"
+    }
+    materialization: {
+      datagroup_trigger: ${assets.modelName}_etl_freshness
+      cluster_keys: ["${baseDim}"]
+    }
+  }
+}`,
+                },
+              },
+              {
+                title: L({
+                  en: 'Audit Real Slow Queries & Cache Hit Rate in System Activity',
+                  ko: 'System Activity에서 실제 느린 쿼리 & 캐시 적중률 진단하기',
+                  th: 'ตรวจสอบคิวรีที่ช้าและอัตรา Cache Hit จริงใน System Activity',
+                }),
+                body: L({
+                  en: 'Click "Audit Slow Queries (System Activity)" above (opens in Split-Screen!). Select "History > Created Date", "Query > Model", "History > Result Source" (to see Cache vs. Query hits), and "History > Average Runtime in Seconds" to pinpoint which dashboards need caching or aggregate tables most.',
+                  ko: '위 "느린 쿼리 진단 (System Activity)" 버튼을 눌러 Split-Screen에서 열어보세요! "History > Created Date", "Query > Model", "History > Result Source"(Cache 적중 vs DB 쿼리 비율 확인), "History > Average Runtime in Seconds"를 선택해 가장 느리고 비용이 큰 대시보드를 바로 찾아낼 수 있습니다.',
+                  th: 'คลิก "ตรวจสอบคิวรีที่ช้า (System Activity)" ด้านบน (เปิดแบบ Split-Screen!) เลือก "History > Created Date", "Query > Model", "History > Result Source" (ดูสัดส่วน Cache vs Query) และ "History > Average Runtime in Seconds" เพื่อหาจุดที่ควรปรับปรุงก่อน',
+                }),
+              },
+            ];
+          },
+        },
+        {
+          id: 'dev-5',
+          trackId: 'developer',
+          shortLabel: 'PART 6',
+          sidebarTitle: L({
+            en: 'Part 6: LookML Validation, Content Validator & Deployment',
+            ko: 'Part 6: LookML 0에러 검증, Content Validator & 배포',
+            th: 'Part 6: LookML Validation, Content Validator และการ Deploy',
           }),
           title: L({
             en: 'LookML Validation, Content Validator & Deploying to Production',
