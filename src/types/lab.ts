@@ -1,4 +1,4 @@
-export type TrackId = 'explorer' | 'developer';
+export type TrackId = 'explorer' | 'developer' | 'admin';
 export type Locale = 'en' | 'ko' | 'th';
 
 export interface LookerUser {
@@ -86,7 +86,10 @@ export type VerificationRuleId =
   | 'has_connection_and_project'
   | 'dev_mode_active'
   | 'git_branch_created'
-  | 'project_validated_zero_errors';
+  | 'project_validated_zero_errors'
+  | 'admin_has_connection'
+  | 'admin_has_roles_and_users'
+  | 'admin_has_user_attributes';
 
 export interface VerificationResult {
   verified: boolean;
@@ -180,6 +183,6 @@ export interface LabTrack {
   subtitle: string;
   description: string;
   totalPoints: number;
-  accentColor: 'blue' | 'indigo';
+  accentColor: 'blue' | 'indigo' | 'emerald';
   parts: LabPart[];
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Clock, Code2, Compass, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Code2, Compass, ShieldCheck, Users } from 'lucide-react';
 import type { LabProgress, LabTrack, Locale, SelectedAssets, TrackId } from '../types/lab';
 import { UI_STRINGS } from '../i18n/uiStrings';
 
@@ -61,13 +61,30 @@ export const LabOverview: React.FC<LabOverviewProps> = ({
           );
           const completedCount = track.parts.filter((p) => progress[p.id]?.completed).length;
           const pct = Math.round((earned / track.totalPoints) * 100);
-          const isIndigo = track.accentColor === 'indigo';
+          const accentHex =
+            track.accentColor === 'indigo'
+              ? '#4f46e5'
+              : track.accentColor === 'emerald'
+              ? '#059669'
+              : '#1a73e8';
+          const pillClass =
+            track.accentColor === 'indigo'
+              ? 'pill-indigo'
+              : track.accentColor === 'emerald'
+              ? 'pill-emerald'
+              : 'pill-blue';
 
           return (
             <div key={track.id} className="track-card">
               <div className="track-banner-pills">
-                <span className={`pill ${isIndigo ? 'pill-indigo' : 'pill-blue'}`}>
-                  {track.id === 'developer' ? <Code2 size={12} /> : <Compass size={12} />}
+                <span className={`pill ${pillClass}`}>
+                  {track.id === 'developer' ? (
+                    <Code2 size={12} />
+                  ) : track.id === 'admin' ? (
+                    <ShieldCheck size={12} />
+                  ) : (
+                    <Compass size={12} />
+                  )}
                   {track.badgeLabel}
                 </span>
                 <span className="pill pill-slate">
@@ -90,7 +107,7 @@ export const LabOverview: React.FC<LabOverviewProps> = ({
 
               <div className="track-card-progress-bar">
                 <div
-                  className={`track-card-progress-fill ${isIndigo ? 'indigo' : ''}`}
+                  className={`track-card-progress-fill ${track.accentColor}`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -147,8 +164,8 @@ export const LabOverview: React.FC<LabOverviewProps> = ({
                 className="btn btn-primary"
                 style={{
                   justifyContent: 'center',
-                  background: isIndigo ? '#4f46e5' : '#1a73e8',
-                  borderColor: isIndigo ? '#4f46e5' : '#1a73e8',
+                  background: accentHex,
+                  borderColor: accentHex,
                 }}
                 onClick={() => onStartTrack(track.id)}
               >

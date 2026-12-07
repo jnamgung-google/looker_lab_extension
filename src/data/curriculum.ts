@@ -1,4 +1,5 @@
 import type { LabTrack, Locale, SelectedAssets, TrackId } from '../types/lab';
+import { getAdminTrack } from './adminTrack';
 
 type LocalizedText = Record<Locale, string>;
 
@@ -717,6 +718,26 @@ export function getLabTracks(locale: Locale): LabTrack[] {
             {
               kind: 'video',
               title: L({
+                en: 'Creating Dashboards in Looker',
+                ko: 'Looker 대시보드 만들기 실습 영상',
+                th: 'วิดีโอสอนการสร้างแดชบอร์ดใน Looker',
+              }),
+              url: 'https://youtu.be/AJOe4MZqi0g',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Looker Tabbed Dashboards',
+                ko: 'Looker 탭 대시보드(Tabbed Dashboards) 구성하기',
+                th: 'การสร้าง Tabbed Dashboards ใน Looker',
+              }),
+              url: 'https://youtu.be/Y799u2FWyCc',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
                 en: 'LookML vs. User-Defined Dashboards',
                 ko: 'LookML 대시보드 vs 사용자 정의 대시보드 비교',
                 th: 'เปรียบเทียบ LookML Dashboard และ User-Defined Dashboard',
@@ -850,6 +871,26 @@ export function getLabTracks(locale: Locale): LabTrack[] {
               }),
               url: 'https://cloud.google.com/looker/docs/creating-alerts',
               source: 'Google Cloud Docs',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Getting Started With Conversational Analytics',
+                ko: 'Conversational Analytics 시작하기',
+                th: 'เริ่มต้นใช้งาน Conversational Analytics',
+              }),
+              url: 'https://youtu.be/1Bb1OzNzowc',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Create & Manage Conversational Analytics Agents',
+                ko: 'Conversational Analytics 에이전트 생성 및 관리',
+                th: 'การสร้างและจัดการ Conversational Analytics Agents',
+              }),
+              url: 'https://youtu.be/6nEoZ1plamc',
+              source: '@emea-looker-ce',
             },
             {
               kind: 'video',
@@ -1057,11 +1098,41 @@ export function getLabTracks(locale: Locale): LabTrack[] {
             {
               kind: 'video',
               title: L({
+                en: 'Create a BigQuery Connection (Billing, Data & SQL Test)',
+                ko: 'BigQuery 연결 구성 및 SQL 테스트 영상',
+                th: 'การเชื่อมต่อ BigQuery และทดสอบ SQL',
+              }),
+              url: 'https://youtu.be/rUMKzlFlXjM',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Getting Started with LookML (First Table, View & Explore)',
+                ko: 'LookML 시작하기 (첫 테이블 임포트, View & Explore 생성)',
+                th: 'เริ่มต้นใช้งาน LookML (สร้าง View และ Explore แรก)',
+              }),
+              url: 'https://youtu.be/RojuKYk6AWY',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
                 en: 'Create a Looker Project',
                 ko: 'Looker 프로젝트 생성하기 영상',
                 th: 'วิดีโอการสร้างโปรเจกต์ Looker',
               }),
               url: 'https://www.youtube.com/watch?v=z4-SURc-jZQ',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'SQL Runner Walkthrough',
+                ko: 'SQL Runner 활용 가이드',
+                th: 'แนะนำการใช้งาน SQL Runner',
+              }),
+              url: 'https://youtu.be/4zODiKoNN4k',
               source: '@emea-looker-ce',
             },
           ],
@@ -1283,6 +1354,26 @@ export function getLabTracks(locale: Locale): LabTrack[] {
             {
               kind: 'video',
               title: L({
+                en: "Looker's Semantic Model Walkthrough (Develop Menu)",
+                ko: 'Looker 시맨틱 모델(Develop 메뉴) 둘러보기',
+                th: 'แนะนำ Semantic Model และเมนู Develop ใน Looker',
+              }),
+              url: 'https://youtu.be/PxMQAA2SO3g',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Looker Developer Mode Walkthrough',
+                ko: 'Looker 개발 모드(Developer Mode) 사용법',
+                th: 'การใช้งาน Looker Developer Mode',
+              }),
+              url: 'https://youtu.be/egeMeA0SAqY',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
                 en: 'Configure Git with HTTPS',
                 ko: 'HTTPS로 Git 연동 설정하기',
                 th: 'การตั้งค่า Git ด้วย HTTPS ใน Looker',
@@ -1425,11 +1516,31 @@ export function getLabTracks(locale: Locale): LabTrack[] {
             {
               kind: 'video',
               title: L({
-                en: 'User Attributes in Looker',
-                ko: 'Looker User Attributes 활용하기',
-                th: 'การใช้งาน User Attributes ใน Looker',
+                en: 'LookML Views, Explores & Joins',
+                ko: 'LookML Views, Explores & Joins 핵심 가이드',
+                th: 'พื้นฐาน Views, Explores และ Joins ใน LookML',
               }),
-              url: 'https://www.youtube.com/watch?v=VB0GbuxXiQU',
+              url: 'https://youtu.be/LcX2cyBtpiI',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Drill Downs in LookML',
+                ko: 'LookML 드릴다운(Drill Downs) 구성하기',
+                th: 'การตั้งค่า Drill Downs ใน LookML',
+              }),
+              url: 'https://youtu.be/HRGw7AScwqo',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Parameters in LookML',
+                ko: 'LookML 파라미터(Parameters) 활용하기',
+                th: 'การใช้งาน Parameters ใน LookML',
+              }),
+              url: 'https://youtu.be/z99k59Jn1vU',
               source: '@emea-looker-ce',
             },
           ],
@@ -1575,11 +1686,31 @@ view: +${assets.baseView} {
             {
               kind: 'video',
               title: L({
-                en: 'Custom Fields & Metrics in Looker',
-                ko: 'Looker 커스텀 필드 & 지표 설계 영상',
-                th: 'วิดีโอ Custom Fields และการสร้างตัวชี้วัดใน Looker',
+                en: 'Period over Period Measures in LookML',
+                ko: 'LookML 기간 대비(Period over Period) 지표 구현하기',
+                th: 'การสร้าง Period over Period Measures ใน LookML',
               }),
-              url: 'https://www.youtube.com/watch?v=VMWmy9MzFCk',
+              url: 'https://youtu.be/bokq3C4r8Mk',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Filter-Only Fields & Templated Filters',
+                ko: 'Filter-Only 필드 및 Templated Filters 가이드',
+                th: 'การใช้งาน Filter-Only Fields และ Templated Filters',
+              }),
+              url: 'https://youtu.be/3GOCMUSqrWQ',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Conversational Analytics Best Practices: LookML',
+                ko: 'Conversational Analytics를 위한 LookML 작성 베스트 프랙티스',
+                th: 'แนวทางเขียน LookML ให้ดีที่สุดสำหรับ Conversational Analytics',
+              }),
+              url: 'https://youtu.be/26zdnid96lg',
               source: '@emea-looker-ce',
             },
           ],
@@ -1703,6 +1834,36 @@ view: +${assets.baseView} {
               }),
               url: 'https://cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates',
               source: 'Google Cloud Docs',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Fanout & Symmetric Aggregates Explained',
+                ko: 'Fanout 및 Symmetric Aggregates 심화 영상',
+                th: 'อธิบาย Fanout และ Symmetric Aggregates',
+              }),
+              url: 'https://youtu.be/3ztbR9jNYps',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Looker Security: Row-Level (RLS) & Column-Level (CLS)',
+                ko: 'Looker 행 수준(RLS) & 열 수준(CLS) 보안 구현',
+                th: 'การทำ Row-Level (RLS) และ Column-Level Security (CLS)',
+              }),
+              url: 'https://youtu.be/uVrCfPqDxT8',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'User Attributes in Looker',
+                ko: 'Looker User Attributes 활용하기',
+                th: 'การใช้งาน User Attributes ใน Looker',
+              }),
+              url: 'https://youtu.be/VB0GbuxXiQU',
+              source: '@emea-looker-ce',
             },
           ],
           verificationRule: 'manual_only',
@@ -1986,6 +2147,36 @@ persist_with: ${assets.modelName}_default_datagroup
               url: 'https://cloud.google.com/looker/docs/best-practices/how-to-optimize-looker-performance',
               source: 'Google Cloud Docs',
             },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Looker Caching & Datagroups Deep Dive',
+                ko: 'Looker 캐싱 및 Datagroup 심화 영상',
+                th: 'เจาะลึก Looker Caching และ Datagroups',
+              }),
+              url: 'https://youtu.be/xG4Yyfwuf-8',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Looker Aggregate Tables Deep Dive',
+                ko: 'Looker Aggregate Tables 심화 가이드',
+                th: 'เจาะลึก Looker Aggregate Tables',
+              }),
+              url: 'https://youtu.be/JXJfmVgcGFQ',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
+                en: 'Looker Derived Tables (NDT / SQL DT / PDT) Deep Dive',
+                ko: 'Looker Derived Tables(NDT/SQL/PDT) 심화 영상',
+                th: 'เจาะลึก Looker Derived Tables (NDT / PDT)',
+              }),
+              url: 'https://youtu.be/y2d4YCoQcvI',
+              source: '@emea-looker-ce',
+            },
           ],
           verificationRule: 'manual_only',
           verificationHint: L({
@@ -2143,6 +2334,16 @@ explore: ${assets.exploreName} {
             {
               kind: 'video',
               title: L({
+                en: 'Continuous Integration (CI) for LookML',
+                ko: 'LookML 지속적 통합(Continuous Integration) 가이드',
+                th: 'การทำ Continuous Integration (CI) สำหรับ LookML',
+              }),
+              url: 'https://youtu.be/Pd77rcA6FfA',
+              source: '@emea-looker-ce',
+            },
+            {
+              kind: 'video',
+              title: L({
                 en: 'Content Certification in Looker',
                 ko: 'Looker 콘텐츠 인증(Content Certification) 가이드',
                 th: 'การรับรองคอนเทนต์ (Content Certification) ใน Looker',
@@ -2200,6 +2401,7 @@ explore: ${assets.exploreName} {
         },
       ],
     },
+    getAdminTrack(locale),
   ];
 }
 

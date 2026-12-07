@@ -1503,3 +1503,27 @@ body,
   border-radius: 999px;
   color: var(--blue-700);
 }
+
+/* Emerald Accent for Admin Track */
+.progress-track-label.emerald {
+  color: var(--emerald-600);
+}
+
+.sidebar-track-header.active-emerald {
+  border-color: var(--emerald-600);
+  background: var(--emerald-50);
+  color: #065f46;
+}
+
+.sidebar-part-btn.active.emerald {
+  background: var(--emerald-50);
+  border-color: var(--emerald-200);
+}
+
+.part-eyebrow.emerald {
+  color: var(--emerald-600);
+}
+
+.track-card-progress-fill.emerald {
+  background: var(--emerald-600);
+}

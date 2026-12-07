@@ -11,6 +11,7 @@ import {
   Home,
   RefreshCw,
   RotateCcw,
+  ShieldCheck,
 } from 'lucide-react';
 import type { LabProgress, LabTrack, Locale, LookerUser, TrackId } from '../types/lab';
 import { LOCALE_OPTIONS, UI_STRINGS } from '../i18n/uiStrings';
@@ -75,7 +76,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const ringRadius = 19;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset = ringCircumference - (activePct / 100) * ringCircumference;
-  const ringColor = activeTrack.accentColor === 'indigo' ? '#4f46e5' : '#1a73e8';
+  const ringColor =
+    activeTrack.accentColor === 'indigo'
+      ? '#4f46e5'
+      : activeTrack.accentColor === 'emerald'
+      ? '#059669'
+      : '#1a73e8';
 
   return (
     <aside className="sidebar">
@@ -132,7 +138,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="progress-ring-text">{activePct}%</div>
         </div>
         <div className="progress-meta">
-          <div className={`progress-track-label ${activeTrack.accentColor === 'indigo' ? 'indigo' : ''}`}>
+          <div className={`progress-track-label ${activeTrack.accentColor}`}>
             {activeTrack.sectionLabel} {ui.scoreSuffix}
           </div>
           <div className="progress-score">
@@ -186,11 +192,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {tracks.map((track) => {
           const trackScore = getTrackScore(track);
           const isTrackActive = activeTrackId === track.id;
-          const headerClass = isTrackActive
-            ? track.accentColor === 'indigo'
-              ? 'active-indigo'
-              : 'active-blue'
-            : '';
+          const headerClass = isTrackActive ? `active-${track.accentColor}` : '';
 
           return (
             <div key={track.id} className="sidebar-track-group">
@@ -201,7 +203,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => onSelectTrack(track.id)}
               >
                 <span className="sidebar-track-header-left">
-                  {track.id === 'developer' ? <Code2 size={14} /> : <Compass size={14} />}
+                  {track.id === 'developer' ? (
+                    <Code2 size={14} />
+                  ) : track.id === 'admin' ? (
+                    <ShieldCheck size={14} />
+                  ) : (
+                    <Compass size={14} />
+                  )}
                   <span>{track.badgeLabel}</span>
                 </span>
                 <span className="sidebar-track-pts">
@@ -218,9 +226,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <button
                         key={part.id}
                         type="button"
-                        className={`sidebar-part-btn ${isSelected ? 'active' : ''} ${
-                          track.accentColor === 'indigo' ? 'indigo' : ''
-                        }`}
+                        className={`sidebar-part-btn ${isSelected ? 'active' : ''} ${track.accentColor}`}
                         onClick={() => onSelectPart(track.id, part.id)}
                       >
                         <span className={`part-status-icon ${isDone ? 'done' : ''}`}>

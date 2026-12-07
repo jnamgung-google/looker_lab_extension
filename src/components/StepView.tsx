@@ -74,7 +74,12 @@ export const StepView: React.FC<StepViewProps> = ({
   const actions = part.buildActions(assets, user, locale);
   const walkthrough = part.buildWalkthrough(assets, user, locale);
   const isCompleted = Boolean(stepProgress?.completed);
-  const isIndigo = track.accentColor === 'indigo';
+  const pillClass =
+    track.accentColor === 'indigo'
+      ? 'pill-indigo'
+      : track.accentColor === 'emerald'
+      ? 'pill-emerald'
+      : 'pill-blue';
 
   const handleCopy = async (code: string, idx: number) => {
     try {
@@ -103,7 +108,7 @@ export const StepView: React.FC<StepViewProps> = ({
       {/* Track Header Card */}
       <div className="card">
         <div className="track-banner-pills">
-          <span className={`pill ${isIndigo ? 'pill-indigo' : 'pill-blue'}`}>
+          <span className={`pill ${pillClass}`}>
             {track.badgeLabel}
           </span>
           <span className="pill pill-slate">
@@ -122,7 +127,7 @@ export const StepView: React.FC<StepViewProps> = ({
       {/* Part Content Card */}
       <div className="card">
         <div className="part-header-row">
-          <span className={`part-eyebrow ${isIndigo ? 'indigo' : ''}`}>
+          <span className={`part-eyebrow ${track.accentColor}`}>
             {part.shortLabel} · {part.durationMins} {ui.minsUnit.toUpperCase()}
           </span>
           <span className={`points-pill ${isCompleted ? 'earned' : ''}`}>

@@ -14,6 +14,7 @@ application: looker_lab_companion {
     new_window_external_urls: [
       "https://cloud.google.com/*",
       "https://www.youtube.com/*",
+      "https://youtu.be/*",
       "https://www.cloudskillsboost.google/*"
     ]
     use_form_submit: no
@@ -31,6 +32,8 @@ application: looker_lab_companion {
       "all_projects",
       "all_git_branches",
       "validate_project",
+      "all_roles",
+      "all_user_attributes",
       "folder_looks",
       "folder_dashboards"
     ]

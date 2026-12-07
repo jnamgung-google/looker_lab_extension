@@ -591,6 +591,33 @@ export async function runVerificationRule(params: {
               message: `Project "${assets.projectName}" has not passed zero-error validation yet.`,
               checkedAt: now,
             };
+      case 'admin_has_connection':
+        return previewSim.hasConnectionAndProject
+          ? {
+              verified: true,
+              message: 'Verified in Preview Mode: Active BigQuery database connection detected.',
+              evidence: 'Connection: bigquery_analytics_prod',
+              checkedAt: now,
+            }
+          : {
+              verified: false,
+              message: 'No database connection detected yet.',
+              checkedAt: now,
+            };
+      case 'admin_has_roles_and_users':
+        return {
+          verified: true,
+          message: 'Verified in Preview Mode: Roles & permission sets configured.',
+          evidence: 'Roles: Admin, Developer, Explorer',
+          checkedAt: now,
+        };
+      case 'admin_has_user_attributes':
+        return {
+          verified: true,
+          message: 'Verified in Preview Mode: Custom User Attributes available for RLS/multi-tenancy.',
+          evidence: 'User Attributes configured',
+          checkedAt: now,
+        };
     }
   }
 
@@ -740,6 +767,65 @@ export async function runVerificationRule(params: {
           verified: false,
           message: `Found ${errors.length} LookML error(s) in "${assets.projectName}". Fix them in the IDE and re-verify.`,
           evidence: errors[0]?.message ?? undefined,
+          checkedAt: now,
+        };
+      }
+      case 'admin_has_connection': {
+        const conns = await sdk.ok(sdk.all_connections('name,dialect_name'));
+        if (Array.isArray(conns) && conns.length > 0) {
+          return {
+            verified: true,
+            message: `Detected ${conns.length} configured database connection(s).`,
+            evidence: `${conns[0].name} (${conns[0].dialect_name || 'SQL'})`,
+            checkedAt: now,
+          };
+        }
+        return {
+          verified: false,
+          message: 'No database connections found yet. Add and test a BigQuery/SQL connection under Admin -> Connections.',
+          checkedAt: now,
+        };
+      }
+      case 'admin_has_roles_and_users': {
+        const roles = await sdk.ok(sdk.all_roles({ fields: 'id,name' }));
+        if (Array.isArray(roles) && roles.length > 0) {
+          return {
+            verified: true,
+            message: `Verified ${roles.length} Role(s) configured on your Looker instance.`,
+            evidence: roles
+              .slice(0, 3)
+              .map((r) => r.name)
+              .filter(Boolean)
+              .join(', '),
+            checkedAt: now,
+          };
+        }
+        return {
+          verified: false,
+          message: 'Could not read Roles (Admin permission required). You can use "Mark Step Complete" below.',
+          checkedAt: now,
+        };
+      }
+      case 'admin_has_user_attributes': {
+        const attrs = await sdk.ok(sdk.all_user_attributes({ fields: 'id,name,is_system' }));
+        const customAttrs = (attrs || []).filter((a) => !a.is_system);
+        if (Array.isArray(attrs) && attrs.length > 0) {
+          return {
+            verified: true,
+            message: `Found ${attrs.length} User Attribute(s) (${customAttrs.length} custom) ready for RLS & governance.`,
+            evidence:
+              customAttrs.length > 0
+                ? `Custom: ${customAttrs
+                    .slice(0, 3)
+                    .map((a) => a.name)
+                    .join(', ')}`
+                : `${attrs.length} system attributes`,
+            checkedAt: now,
+          };
+        }
+        return {
+          verified: false,
+          message: 'No User Attributes detected yet. Create one under Admin -> User Attributes.',
           checkedAt: now,
         };
       }
