@@ -93,7 +93,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div style={{ minWidth: 0 }}>
             <div className="sidebar-brand-title">{ui.appTitle}</div>
             <div className="sidebar-brand-user" title={user.displayName}>
-              {user.displayName}
+              {user.displayName} ·{' '}
+              <span style={{ textTransform: 'capitalize', fontWeight: 600 }}>
+                {user.capabilities.roleTier}
+              </span>
             </div>
           </div>
         </div>

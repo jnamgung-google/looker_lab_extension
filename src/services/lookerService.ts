@@ -45,6 +45,12 @@ export const PREVIEW_USER: LookerUser = {
   displayName: 'Alex Morgan (Preview)',
   email: 'alex.morgan@company.com',
   personalFolderId: '18401',
+  capabilities: {
+    canExplore: true,
+    canDevelop: true,
+    canAdmin: true,
+    roleTier: 'admin',
+  },
 };
 
 export const PREVIEW_ASSETS: DiscoveredAssets = {
@@ -201,12 +207,46 @@ export function buildDefaultSelectedAssets(assets: DiscoveredAssets): SelectedAs
 }
 
 export async function fetchLiveUser(sdk: Looker40SDK): Promise<LookerUser> {
-  const me = await sdk.ok(sdk.me('id,display_name,email,personal_folder_id'));
+  const [meRes, sessionRes, rolesRes] = await Promise.allSettled([
+    sdk.ok(sdk.me('id,display_name,email,personal_folder_id,can')),
+    sdk.ok(sdk.session()),
+    sdk.ok(sdk.all_roles({ fields: 'id' })),
+  ]);
+
+  const me = meRes.status === 'fulfilled' ? meRes.value : null;
+  const session = sessionRes.status === 'fulfilled' ? sessionRes.value : null;
+
+  const meCan = (me?.can ?? {}) as Record<string, boolean | undefined>;
+  const sessionCan = (session?.can ?? {}) as Record<string, boolean | undefined>;
+
+  // Admin check: user has manage-user/admin capabilities or can list instance roles
+  const canAdmin = Boolean(
+    meCan.create ||
+      meCan.destroy ||
+      meCan.use_admin_agent ||
+      (rolesRes.status === 'fulfilled' && Array.isArray(rolesRes.value) && rolesRes.value.length > 0)
+  );
+
+  // Developer check: user can enter Development Mode (session.can.update) or is Admin
+  const canDevelop = Boolean(canAdmin || sessionCan.update);
+
+  const roleTier: 'explorer' | 'developer' | 'admin' = canAdmin
+    ? 'admin'
+    : canDevelop
+    ? 'developer'
+    : 'explorer';
+
   return {
-    id: String(me.id ?? ''),
-    displayName: me.display_name || me.email || 'Looker User',
-    email: me.email || '',
-    personalFolderId: String(me.personal_folder_id ?? ''),
+    id: String(me?.id ?? ''),
+    displayName: me?.display_name || me?.email || 'Looker User',
+    email: me?.email || '',
+    personalFolderId: String(me?.personal_folder_id ?? ''),
+    capabilities: {
+      canExplore: true,
+      canDevelop,
+      canAdmin,
+      roleTier,
+    },
   };
 }
 
@@ -295,6 +335,18 @@ export async function discoverLiveAssets(sdk: Looker40SDK): Promise<DiscoveredAs
         id: p.id,
         name: p.name || p.id,
       });
+    }
+  }
+
+  // Fallback for Explorer-only users who do not have `develop` permission to call `all_projects`:
+  // derive project entries from the `project_name` metadata already present on `all_lookml_models`
+  if (projects.length === 0 && explores.length > 0) {
+    const seen = new Set<string>();
+    for (const exp of explores) {
+      if (exp.projectName && !seen.has(exp.projectName)) {
+        seen.add(exp.projectName);
+        projects.push({ id: exp.projectName, name: exp.projectName });
+      }
     }
   }
 

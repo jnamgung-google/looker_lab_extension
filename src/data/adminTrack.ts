@@ -385,31 +385,31 @@ export function getAdminTrack(locale: Locale): LabTrack {
         trackId: 'admin',
         shortLabel: 'PART 3',
         sidebarTitle: L({
-          en: 'Part 3: User Attributes, RLS/CLS & Multi-Tenancy',
-          ko: 'Part 3: User Attributes, 행·열 보안(RLS/CLS) & 멀티테넌시',
-          th: 'Part 3: User Attributes, ความปลอดภัย RLS/CLS และ Multi-Tenancy',
+          en: 'Part 3: User Attributes, SSO Sync & Multi-Tenant Architecture',
+          ko: 'Part 3: User Attributes, SSO 속성 동기화 & 멀티테넌트 운영',
+          th: 'Part 3: User Attributes, การซิงค์ SSO และสถาปัตยกรรม Multi-Tenant',
         }),
         title: L({
-          en: 'User Attributes, Row/Column-Level Security & Multi-Tenant Governance',
-          ko: 'User Attributes 설정과 행·열 수준 보안(RLS/CLS) 및 멀티테넌트 아키텍처',
-          th: 'ตั้งค่า User Attributes, Row/Column-Level Security และ Multi-Tenancy',
+          en: 'User Attributes, Group Precedence & Multi-Tenant Governance',
+          ko: 'User Attributes 관리, 그룹 우선순위 & 멀티테넌트 아키텍처 운영',
+          th: 'การจัดการ User Attributes, ลำดับกลุ่ม และ Multi-Tenant Governance',
         }),
         durationMins: 15,
         points: 25,
         summary: L({
-          en: 'Configure User Attributes with group-level precedence, connect them to LookML `access_filter` (Row-Level Security) and `access_grant` (Column-Level Security), and learn multi-tenant isolation patterns.',
-          ko: '그룹 우선순위가 적용된 User Attribute를 생성하고, LookML의 `access_filter`(행 보안) 및 `access_grant`(열 보안)와 연동해 멀티테넌트/부서별 데이터 격리를 구현합니다.',
-          th: 'สร้าง User Attributes พร้อมลำดับความสำคัญระดับกลุ่ม เชื่อมต่อกับ `access_filter` (RLS) และ `access_grant` (CLS) ใน LookML เพื่อแยกข้อมูลแต่ละแผนกหรือลูกค้า',
+          en: 'Create and govern User Attributes in Admin (group precedence, User Access restrictions, and SAML/OIDC IdP attribute mapping) and configure Closed System / Folder isolation for multi-tenant deployments. (LookML `access_filter`/`access_grant` implementation is covered in the Developer Track.)',
+          ko: 'Admin 패널에서 User Attribute를 생성·관리(그룹 우선순위, 사용자 수정 차단, SAML/OIDC IdP 속성 매핑)하고, 멀티테넌트 환경을 위한 Closed System 및 폴더 격리 정책을 구성합니다. (LookML 코드 수준의 RLS/CLS 구현은 Developer 트랙에서 다룹니다.)',
+          th: 'สร้างและควบคุม User Attributes ในหน้า Admin (ลำดับความสำคัญของกลุ่ม, การล็อกสิทธิ์แก้ไข และการซิงค์จาก SAML/OIDC) พร้อมตั้งค่า Closed System และแยกโฟลเดอร์สำหรับ Multi-Tenant (การเขียน LookML RLS/CLS อยู่ในแทร็ก Developer)',
         }),
         goalHeading: L({
-          en: 'Admin Goal: One Governed Dashboard, Personalized & Isolated per Viewer',
-          ko: '관리자 목표: 하나의 대시보드로 사용자별 데이터를 안전하게 격리 제공',
-          th: 'เป้าหมายผู้ดูแลระบบ: แดชบอร์ดเดียวที่แสดงข้อมูลเฉพาะสิทธิ์ของแต่ละคนอย่างปลอดภัย',
+          en: 'Admin Goal: Centralize Identity Attributes & Tenant Isolation Without Manual Overrides',
+          ko: '관리자 목표: 수동 예외 없이 중앙화된 사용자 속성 및 테넌트 격리 운영',
+          th: 'เป้าหมายผู้ดูแลระบบ: รวมศูนย์แอตทริบิวต์ผู้ใช้และแยกข้อมูลแต่ละ Tenant อัตโนมัติ',
         }),
         goalBody: L({
-          en: 'Instead of duplicating dashboards per region, department, or customer tenant, Admins define User Attributes (or sync them from SAML/OIDC) and LookML developers reference them via `access_filter` and `access_grant`.',
-          ko: '지역·부서·고객사별로 대시보드를 복제할 필요 없이, 관리자가 User Attribute(또는 SAML/OIDC 속성)를 정의하고 LookML에서 `access_filter`·`access_grant`로 연결하면 하나의 대시보드로 완벽한 데이터 격리가 가능합니다.',
-          th: 'แทนที่จะคัดลอกแดชบอร์ดแยกตามภูมิภาคหรือลูกค้า ผู้ดูแลสามารถกำหนด User Attributes (หรือซิงค์จาก SAML/OIDC) เพื่อให้นักพัฒนาผูกเข้ากับ `access_filter` และ `access_grant`',
+          en: 'Admins own the identity layer: defining User Attributes, locking User Access to View/None so end users cannot tamper with security values, syncing values from your IdP, and isolating tenant folders.',
+          ko: '관리자의 핵심 역할은 신원(Identity) 계층 관리입니다. User Attribute를 정의하고 보안 속성의 User Access를 View/None으로 잠그며, IdP(SSO)에서 자동으로 값을 받아오고 테넌트별 폴더 접근을 격리합니다.',
+          th: 'ผู้ดูแลระบบดูแลชั้น Identity โดยกำหนด User Attributes ล็อก User Access เป็น View/None เพื่อป้องกันการแก้ไขเอง ซิงค์ค่าจาก IdP และแยกสิทธิ์โฟลเดอร์ของแต่ละ Tenant',
         }),
         resources: [
           {
@@ -420,16 +420,6 @@ export function getAdminTrack(locale: Locale): LabTrack {
               th: 'การใช้งาน User Attributes ใน Looker',
             }),
             url: 'https://youtu.be/VB0GbuxXiQU',
-            source: '@emea-looker-ce',
-          },
-          {
-            kind: 'video',
-            title: L({
-              en: 'Looker Security: Row-Level (RLS) & Column-Level (CLS)',
-              ko: 'Looker 행 수준(RLS) & 열 수준(CLS) 보안 가이드',
-              th: 'ความปลอดภัยระดับแถว (RLS) และคอลัมน์ (CLS) ใน Looker',
-            }),
-            url: 'https://youtu.be/uVrCfPqDxT8',
             source: '@emea-looker-ce',
           },
           {
@@ -452,6 +442,16 @@ export function getAdminTrack(locale: Locale): LabTrack {
             url: 'https://cloud.google.com/looker/docs/admin-panel-users-user-attributes',
             source: 'Google Cloud Docs',
           },
+          {
+            kind: 'doc',
+            title: L({
+              en: 'Closed System & Multi-Tenant Content Access',
+              ko: 'Closed System 및 콘텐츠 접근 격리 문서',
+              th: 'เอกสารทางการ: Closed System และ Content Access',
+            }),
+            url: 'https://cloud.google.com/looker/docs/admin-panel-general-settings#closed_system',
+            source: 'Google Cloud Docs',
+          },
         ],
         verificationRule: 'admin_has_user_attributes',
         verificationHint: L({
@@ -465,30 +465,35 @@ export function getAdminTrack(locale: Locale): LabTrack {
             path: '/admin/user_attributes',
             variant: 'primary',
           },
+          {
+            label: L({ en: 'Open Admin -> Content Access', ko: 'Admin → Content Access 열기', th: 'เปิด Admin → Content Access' }),
+            path: '/admin/content_access',
+            variant: 'secondary',
+          },
         ],
         buildWalkthrough: () => [
           {
             title: L({
-              en: 'Inspect or Create a Governance User Attribute',
-              ko: '보안용 User Attribute 확인 또는 생성',
-              th: 'ตรวจสอบหรือสร้าง User Attribute สำหรับควบคุมสิทธิ์',
+              en: 'Configure User Attributes & Group Precedence',
+              ko: 'User Attribute 생성 및 그룹 우선순위 설정',
+              th: 'ตั้งค่า User Attributes และลำดับความสำคัญของกลุ่ม',
             }),
             body: L({
-              en: 'Open "Admin -> User Attributes". Create a string attribute (e.g., `allowed_region` or `department`), keep "User Access" set to "View" (never "Edit" for security attributes!), and assign Group Values with clear priority order.',
-              ko: '"Admin → User Attributes"에서 문자열 속성(예: `allowed_region`, `department`)을 생성하세요. 보안용 속성은 반드시 User Access를 "View"(또는 "None")로 두어 사용자가 임의로 수정하지 못하게 막고, 그룹별 값과 우선순위를 지정합니다.',
-              th: 'เปิด "Admin → User Attributes" สร้างแอตทริบิวต์ประเภท string (เช่น `allowed_region`) ตั้งค่า User Access เป็น "View" (ห้ามให้ผู้ใช้แก้เอง) แล้วกำหนดค่าตาม Group',
+              en: 'Open "Admin -> User Attributes". Create or inspect a governance attribute (e.g., `allowed_region` or `tenant_id`), lock "User Access" to "View" or "None" (never "Edit"!), and configure Group Values with clear priority order.',
+              ko: '"Admin → User Attributes"에서 거버넌스용 속성(예: `allowed_region`, `tenant_id`)을 확인하거나 생성하세요. 보안 속성은 반드시 User Access를 "View" 또는 "None"으로 잠그고, 그룹별 값과 우선순위를 지정합니다.',
+              th: 'เปิด "Admin → User Attributes" สร้างหรือตรวจแอตทริบิวต์ (เช่น `allowed_region`, `tenant_id`) ล็อก User Access เป็น "View" หรือ "None" แล้วกำหนดค่าตาม Group พร้อมลำดับความสำคัญ',
             }),
           },
           {
             title: L({
-              en: 'Coordinate LookML `access_filter` & `access_grant`',
-              ko: 'LookML `access_filter` 및 `access_grant` 연동 확인',
-              th: 'เชื่อมโยงกับ `access_filter` และ `access_grant` ใน LookML',
+              en: 'Audit Folder & Multi-Tenant Content Isolation',
+              ko: '폴더 권한 및 멀티테넌트 콘텐츠 격리 점검',
+              th: 'ตรวจสอบสิทธิ์โฟลเดอร์และการแยกคอนเทนต์แบบ Multi-Tenant',
             }),
             body: L({
-              en: 'Share the exact User Attribute name with your LookML developers so they can enforce Row-Level Security (`access_filter`) and Column-Level Security (`access_grant`) directly in their models.',
-              ko: '생성한 User Attribute 이름을 LookML 개발자에게 전달해 Model 파일의 `access_filter`(행 제한)와 `access_grant`(민감 컬럼 숨김)에 바로 연결할 수 있게 하세요.',
-              th: 'ส่งชื่อ User Attribute ที่สร้างให้ทีมนักพัฒนา LookML เพื่อนำไปผูกใน `access_filter` (RLS) และ `access_grant` (CLS) ในไฟล์ Model',
+              en: 'Open "Admin -> Content Access" to review top-level Shared folder permissions. For external/multi-tenant portals, confirm whether Closed System mode is enabled so groups cannot see other tenants’ folders or users.',
+              ko: '"Admin → Content Access"에서 최상위 Shared 폴더 권한을 점검하세요. 외부 고객용 멀티테넌트 환경이라면 서로 다른 테넌트의 폴더·사용자가 보이지 않도록 Closed System 설정 여부를 확인합니다.',
+              th: 'เปิด "Admin → Content Access" เพื่อตรวจสิทธิ์โฟลเดอร์ Shared และสำหรับระบบ Multi-Tenant ให้ตรวจสอบการตั้งค่า Closed System เพื่อไม่ให้แต่ละ Tenant เห็นโฟลเดอร์หรือผู้ใช้ของกันและกัน',
             }),
           },
         ],

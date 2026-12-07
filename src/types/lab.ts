@@ -1,11 +1,19 @@
 export type TrackId = 'explorer' | 'developer' | 'admin';
 export type Locale = 'en' | 'ko' | 'th';
 
+export interface UserCapabilities {
+  canExplore: boolean;
+  canDevelop: boolean;
+  canAdmin: boolean;
+  roleTier: 'explorer' | 'developer' | 'admin';
+}
+
 export interface LookerUser {
   id: string;
   displayName: string;
   email: string;
   personalFolderId: string;
+  capabilities: UserCapabilities;
 }
 
 export interface DiscoveredExplore {

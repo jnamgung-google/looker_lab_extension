@@ -47,9 +47,33 @@ interface LabAppInnerProps {
 export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isPreviewMode }) => {
   const [locale, setLocale] = useState<Locale>(() => loadSavedLocale());
   const ui = UI_STRINGS[locale];
-  const tracks = useMemo(() => getLabTracks(locale), [locale]);
+  const allTracks = useMemo(() => getLabTracks(locale), [locale]);
 
   const [user, setUser] = useState<LookerUser>(PREVIEW_USER);
+  const [previewRole, setPreviewRole] = useState<'explorer' | 'developer' | 'admin'>('admin');
+
+  const effectiveUser: LookerUser = useMemo(() => {
+    if (!isPreviewMode) return user;
+    return {
+      ...user,
+      capabilities: {
+        canExplore: true,
+        canDevelop: previewRole === 'developer' || previewRole === 'admin',
+        canAdmin: previewRole === 'admin',
+        roleTier: previewRole,
+      },
+    };
+  }, [isPreviewMode, user, previewRole]);
+
+  // Filter tracks strictly by the user's Looker permissions
+  const tracks = useMemo(() => {
+    return allTracks.filter((t) => {
+      if (t.id === 'explorer') return effectiveUser.capabilities.canExplore;
+      if (t.id === 'developer') return effectiveUser.capabilities.canDevelop;
+      if (t.id === 'admin') return effectiveUser.capabilities.canAdmin;
+      return true;
+    });
+  }, [allTracks, effectiveUser.capabilities]);
   const [discovered, setDiscovered] = useState<DiscoveredAssets>(PREVIEW_ASSETS);
   const [selectedAssets, setSelectedAssets] = useState<SelectedAssets>(() =>
     buildDefaultSelectedAssets(PREVIEW_ASSETS)
@@ -83,6 +107,20 @@ export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isP
     saveLocale(nextLocale);
   };
 
+  // Keep activeTrackId and activeView valid if permissions restrict visible tracks
+  useEffect(() => {
+    if (tracks.length === 0) return;
+    const hasActive = tracks.some((t) => t.id === activeTrackId);
+    if (!hasActive) {
+      const fallback = tracks[0];
+      setActiveTrackId(fallback.id);
+      if (activeView.kind === 'part') {
+        setActiveView({ kind: 'part', trackId: fallback.id, partId: fallback.parts[0].id });
+      }
+    }
+  }, [tracks, activeTrackId, activeView.kind]);
+
+  // Session clock
   useEffect(() => {
     const id = window.setInterval(() => {
       setSessionSeconds((s) => s + 1);
@@ -90,6 +128,7 @@ export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isP
     return () => window.clearInterval(id);
   }, []);
 
+  // Load saved progress
   useEffect(() => {
     loadSavedProgress(extensionSDK).then((saved) => setProgress(saved));
   }, [extensionSDK]);
@@ -164,6 +203,7 @@ export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isP
     }
   }, [sdk, showToast]);
 
+  // Initial data discovery
   useEffect(() => {
     refreshLookerData();
   }, [refreshLookerData]);
@@ -527,7 +567,7 @@ export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isP
         partIndex={partIndex}
         totalParts={track.parts.length}
         assets={selectedAssets}
-        user={user}
+        user={effectiveUser}
         stepProgress={progress[part.id]}
         lastVerification={verifications[part.id]}
         isVerifying={isSyncing}
@@ -554,7 +594,7 @@ export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isP
   return (
     <div className={`app-shell ${embedTarget ? 'split-active' : ''}`}>
       <Sidebar
-        user={user}
+        user={effectiveUser}
         locale={locale}
         tracks={tracks}
         activeTrackId={activeTrackId}
@@ -580,6 +620,19 @@ export const LabAppInner: React.FC<LabAppInnerProps> = ({ sdk, extensionSDK, isP
               <span>{ui.previewBannerPrefix}</span>
             </div>
             <div className="preview-sim-toggles">
+              <span style={{ fontSize: 11, fontWeight: 700, marginRight: 2 }}>Role:</span>
+              {(['explorer', 'developer', 'admin'] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  className={`sim-chip ${previewRole === r ? 'active' : ''}`}
+                  onClick={() => setPreviewRole(r)}
+                  style={{ textTransform: 'capitalize' }}
+                >
+                  {r}
+                </button>
+              ))}
+              <span style={{ color: '#d97706', margin: '0 2px' }}>|</span>
               {(
                 [
                   ['hasConnectionAndProject', 'DB + Project'],
